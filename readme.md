@@ -1,8 +1,14 @@
 # Three.js Animated Galaxy
 
+![Galaxia espiral de partículas girando alrededor de su centro](static/og.jpg)
+
 Proyecto de galaxia animada desarrollado con **Three.js**, **JavaScript** y **GLSL Shaders**.
 
 El objetivo del proyecto es generar una galaxia procedural formada por miles de partículas, animadas directamente desde la GPU mediante shaders personalizados. Cada partícula representa una estrella con posición, color, tamaño y movimiento propio.
+
+## Demo
+
+https://threejs-animated-galaxy-ruby.vercel.app/
 
 ## Descripción
 

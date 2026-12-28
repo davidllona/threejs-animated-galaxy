@@ -3,12 +3,14 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import GUI from 'lil-gui'
 import galaxyVertexShader from './shaders/galaxy/vertex.glsl'
 import galaxyFragmentShader from './shaders/galaxy/fragment.glsl'
+import { createClock, startLoop, closeGuiOnSmallScreens, disposeOnExit } from './demo.js'
 
 /**
  * Base
  */
 // Debug
 const gui = new GUI()
+closeGuiOnSmallScreens(gui)
 
 // Canvas
 const canvas = document.querySelector('canvas.webgl')
@@ -179,7 +181,7 @@ generateGalaxy()
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const clock = createClock()
 
 const tick = () =>
 {
@@ -193,9 +195,7 @@ const tick = () =>
 
     // Render
     renderer.render(scene, camera)
-
-    // Call tick again on the next frame
-    window.requestAnimationFrame(tick)
 }
 
-tick()
+startLoop(tick)
+disposeOnExit(renderer, scene)
